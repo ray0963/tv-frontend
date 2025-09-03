@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 180 100% 60%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 180 100% 60%;
+    --radius: 0.75rem;
+    --glow: 180 100% 60%;
+    --accent-2: 300 100% 60%;
+    --accent-3: 60 100% 60%;
+  }
+
+      .light {
+      --background: 0 0% 100%;
+      --foreground: 0 0% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 3.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 0 0% 3.9%;
+      --primary: 0 0% 9%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 0 0% 96.1%;
+      --secondary-foreground: 0 0% 9%;
+      --muted: 0 0% 96.1%;
+      --muted-foreground: 0 0% 45.1%;
+      --accent: 180 100% 60%;
+      --accent-foreground: 0 0% 9%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 0 0% 89.8%;
+      --input: 0 0% 89.8%;
+      --ring: 180 100% 60%;
+      --glow: 180 100% 60%;
+      --accent-2: 300 100% 60%;
+      --accent-3: 60 100% 60%;
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .crt-glow {
+    box-shadow:
+      0 0 8px hsl(var(--glow) / 0.4),
+      0 0 16px hsl(var(--glow) / 0.3),
+      0 0 24px hsl(var(--glow) / 0.2),
+      inset 0 0 30px hsl(var(--glow) / 0.08);
+  }
+
+  .crt-border {
+    outline: 1px solid hsl(var(--glow) / 0.4);
+    outline-offset: -1px;
+    position: relative;
+  }
+
+  .crt-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg,
+      hsl(var(--accent) / 0.3),
+      hsl(var(--accent-2) / 0.3),
+      hsl(var(--accent-3) / 0.3),
+      hsl(var(--accent) / 0.3)
+    );
+    border-radius: inherit;
+    z-index: -1;
+    animation: border-glow 3s ease-in-out infinite;
+  }
+
+  .crt-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .crt-hover:hover {
+    @apply crt-glow scale-[1.02] -translate-y-0.5;
+    transform: scale(1.02) translateY(-2px);
+  }
+
+  .scanline-overlay {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--glow) / 0.05) 2px,
+      hsl(var(--glow) / 0.05) 4px
+    );
+  }
+
+  .terminal-text {
+    text-shadow:
+      0 0 5px hsl(var(--accent) / 0.5),
+      0 0 10px hsl(var(--accent) / 0.3);
+  }
+
+  .neon-button {
+    background: linear-gradient(45deg,
+      hsl(var(--accent) / 0.2),
+      hsl(var(--accent-2) / 0.2)
+    );
+    border: 1px solid hsl(var(--accent) / 0.4);
+    box-shadow:
+      0 0 10px hsl(var(--accent) / 0.3),
+      inset 0 0 20px hsl(var(--accent) / 0.1);
+  }
+
+  .neon-button:hover {
+    background: linear-gradient(45deg,
+      hsl(var(--accent) / 0.3),
+      hsl(var(--accent-2) / 0.3)
+    );
+    box-shadow:
+      0 0 20px hsl(var(--accent) / 0.5),
+      inset 0 0 30px hsl(var(--accent) / 0.2);
+  }
+}
